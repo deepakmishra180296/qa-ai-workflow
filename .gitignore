@@ -43,5 +43,11 @@ plugins/
 test-scenarios/
 # Sample input (test plan for the Toolshop demo app), not read by any skill
 assets/
+# Build input for build.py; skills/ already holds the built result
+source/
 # Output of qa-test-plan-generator (default --out-dir) and its sample PRD
 docs/
+
+#files
+build.py
+package_plugins.py
