@@ -1,0 +1,56 @@
+@@ name
+accessibility-test-scenarios
+@@ description
+Writes accessibility test scenarios (high-level key user flows tested with assistive technology, each grouping the keyboard, screen reader, contrast and zoom conditions that later become test cases) from a user story, plus a test plan if there is one. Use when accessibility or WCAG scenarios are asked for by name, or when all scenarios are asked for and the test plan requires accessibility testing. Not when only another test type is asked for.
+@@ title
+Accessibility test scenarios
+@@ type
+accessibility
+@@ file
+accessibility
+@@ prefix
+ACC
+@@ focus
+accessibility, including testing with assistive technology.
+@@ risk
+which barriers would stop someone completing the task
+@@ practice
+WCAG, WCAG-EM and WAI-ARIA authoring guidance
+@@ domain
+consider the accessibility laws that may apply. Raise them as questions, not as requirements
+@@ testing
+accessibility testing
+@@ by_name
+accessibility
+@@ label
+Accessibility
+@@ scope
+Cover only the feature in the user story. Take the standard and level from the test plan. If it names none, use WCAG 2.2 AA and say so in the reply.
+@@ shape
+For accessibility testing, a scenario names a key user flow of the feature together with the assistive technology it is tested with, such as "Sign-in with keyboard and screen reader". The keyboard, focus, screen reader, contrast, zoom and other checks on the same flow belong to one scenario. Do not give the success criterion number or the expected outcome.
+@@ coverage
+Analyse the acceptance criteria, the flows of the feature and the assistive technology and browsers in the test plan. Then make sure that:
+
+- Every acceptance criterion with a user flow is covered by at least one scenario
+- Every key flow and complete process of the feature is covered, including its error and recovery steps
+- Every check that applies is covered by the scenario it belongs to: keyboard operation, focus order and visibility, screen reader names, roles and announcements, form labels, instructions and errors, colour contrast and use of colour, zoom, text spacing and reflow, target size and gestures, time limits, motion and media, accessible authentication
+
+Remove overlap and anything outside the story. Two scenarios overlap if they follow the same flow with the same assistive technology, so merge them and keep the checks of both.
+@@ example_row
+| ACC-0001 | US-101 / AC-1, AC-2 | Sign-in with keyboard and screen reader | Accessibility | High |
+@@ sources
+the story, test plan or accessibility standard
+@@ gap_when
+the story, plan and standard give no intended outcome for the flow
+@@ wording
+  - Good: "Sign-in with keyboard and screen reader"
+  - Too granular, so a test case: "Screen readers announce sign-in validation errors". Merge it into the scenario it belongs to
+  - Too broad: "Test the accessibility of the site"
+@@ priority
+  - High: a barrier stops someone completing the task
+  - Medium: the task is possible, but much harder
+  - Low: minor inconvenience
+@@ extra_rules
+- Do not state behaviour the story and plan don't give
+@@ reply
+Reply with the file path, the number of scenarios and the standard used. Then briefly note, where they apply, your assumptions, gaps or contradictions in the story or test plan, and areas that automated checks cannot cover.

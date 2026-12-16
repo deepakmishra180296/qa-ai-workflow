@@ -1,0 +1,52 @@
+@@ name
+security-test-scenarios
+@@ description
+Writes security test scenarios (high-level abuse and threat cases, each grouping the attack inputs and control checks that later become test cases) from a user story, plus a test plan if there is one. Use when security scenarios are asked for by name, or when all scenarios are asked for and the test plan requires security testing. Not when only another test type is asked for.
+@@ title
+Security test scenarios
+@@ type
+security
+@@ file
+security
+@@ prefix
+SEC
+@@ focus
+application security testing.
+@@ risk
+what is most likely to be attacked, and what would hurt users or the business most
+@@ practice
+OWASP Top 10, OWASP ASVS and abuse case modelling
+@@ domain
+consider its sensitive data and regulations. Do not turn them into requirements the story or plan doesn't have
+@@ testing
+security testing
+@@ by_name
+security
+@@ label
+Security
+@@ scope
+Cover only the feature in the user story, including the data it handles and the systems it depends on. Take standards and compliance needs from the test plan.
+@@ shape
+For security testing, a scenario names an abuse or threat case against an asset of the feature, such as "Password guessing against sign-in". The different inputs, roles and techniques used against the same asset and control belong to one scenario. Keep payloads, exact inputs and the control's expected behaviour for test cases.
+@@ coverage
+Analyse the acceptance criteria, the assets and data the feature handles, its roles and trust boundaries. Then make sure that:
+
+- Every acceptance criterion with a security meaning is covered by at least one scenario
+- Every asset, role and trust boundary of the feature has a threat scenario
+- Every condition that applies is covered by the scenario it belongs to: authentication, authorisation and roles, session handling, input validation and injection, brute force and rate limiting, sensitive data exposure including errors and logs, encryption in transit and at rest, audit trail, misuse of business rules, third-party integrations
+
+Remove overlap and anything outside the story. Two scenarios overlap if they describe the same threat against the same asset, so merge them and keep the conditions of both.
+@@ example_row
+| SEC-0001 | US-101 / AC-3 | Password guessing against sign-in | Security | High |
+@@ wording
+  - Good: "Password guessing against sign-in"
+  - Too granular, so a test case: "Account locks after five failed sign-in attempts". Merge it into the scenario it belongs to
+  - Too broad: "Test the security of sign-in"
+@@ priority
+  - High: exposes sensitive data, bypasses authentication or authorisation, or allows account takeover
+  - Medium: weakens a defence, but exploiting it needs another weakness or unusual conditions
+  - Low: hardening, or a minor information leak
+@@ extra_rules
+- Do not state behaviour the story and plan don't give
+@@ reply
+Reply with the file path and the number of scenarios. Then briefly note, where they apply, your assumptions, gaps or contradictions in the story or test plan, and areas a tester should check by judgement.

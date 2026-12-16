@@ -1,0 +1,61 @@
+@@ name
+api-test-scenarios
+@@ description
+Writes API test scenarios (high-level workflows across calls, each grouping the contract, validation, authorisation and error conditions that later become test cases) from a user story, plus a test plan and API spec if there are any. Use when API, endpoint or contract scenarios are asked for by name, or when all scenarios are asked for and the test plan requires API testing. Not when only another test type is asked for.
+@@ title
+API test scenarios
+@@ type
+API
+@@ file
+api
+@@ prefix
+API
+@@ focus
+API testing: workflows, contracts, data and integrations.
+@@ risk
+what is most likely to fail, and what would hurt users or the business most
+@@ practice
+ISTQB test analysis, HTTP semantics and the OWASP API Security Top 10
+@@ overrides
+The test plan and API spec override it
+@@ domain
+consider its typical risks. Do not turn them into requirements the story doesn't have
+@@ trace
+the story, the test plan, the API spec or a recognised testing practice
+@@ input_extra
+ Also read the API spec (OpenAPI, Swagger, Postman collection or similar) if one is given. Without it, do not invent endpoints, fields or status codes.
+@@ testing
+API testing
+@@ by_name
+API testing
+@@ label
+API
+@@ scope
+Cover only the APIs that serve the user story, including the services they depend on. Load testing and deep security testing have their own skills.
+@@ shape
+For API testing, a scenario names a business workflow across calls, such as "Sign-in API authentication and session use", or one business rule enforced by an endpoint. The contract, validation, authorisation, idempotency and error checks of the same workflow belong to one scenario. Name the resource and the business outcome, not the HTTP method or the status code.
+@@ coverage
+Analyse the acceptance criteria, the calls the story's flow makes, the business rules and the API spec. Then make sure that:
+
+- Every acceptance criterion is covered by at least one scenario
+- Every workflow the story's flow needs is covered, including chained calls and the side effects they leave
+- Every business rule an endpoint enforces is covered
+- Every condition that applies is covered by the scenario it belongs to: contract and schema, status codes and error responses, request validation (missing, extra, wrong type, malformed), boundary values, authentication and authorisation including another user's data, data integrity after create, update and delete, idempotency, duplicates and concurrency, pagination, filtering and sorting, headers and content types, versioning, dependency failure, timeout and retry
+
+Remove overlap and anything outside the story. Two scenarios overlap if they exercise the same workflow and rule, so merge them and keep the conditions of both.
+@@ example_row
+| API-0001 | US-101 / AC-1, AC-2 | Sign-in API authentication and session use | API | High |
+@@ sources
+the story, test plan or API spec
+@@ gap_when
+the story, test plan and API spec give no intended rule or outcome for the workflow
+@@ wording
+  - Good: "Sign-in API authentication and session use"
+  - Too granular, so a test case: "Sign-in API rejects an invalid password". Merge it into the scenario it belongs to
+  - Too broad: "Test the authentication API"
+@@ priority
+  - High: blocks the story's outcome, exposes data, allows unauthorised access or corrupts data
+  - Medium: wrong behaviour that the client can handle or work around
+  - Low: minor header or format issue, or a rarely used case
+@@ reply
+Reply with the file path and the number of scenarios. Then briefly note, where they apply, your assumptions, missing API details, gaps or contradictions in the story or test plan, and areas a tester should check by judgement.
