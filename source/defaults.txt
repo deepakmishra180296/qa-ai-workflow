@@ -1,0 +1,23 @@
+@@ overrides
+The test plan overrides it
+@@ trace
+the story, the test plan or a recognised testing practice
+@@ only_this_type
+Do not write other test types.
+@@ input_extra
+
+@@ when_to_run
+- The test plan requires {{testing}}: write the scenarios.
+- The plan excludes it: write nothing and say so in one line.
+- The plan does not mention it: write only if the user asked for {{by_name}} by name, and use "{{label}} (suggested)" as the test type. Otherwise say so in one line.
+- There is no test plan: write the scenarios only if the user asked for {{by_name}} by name, and say in your reply that no plan was given.
+@@ sources
+the story or test plan
+@@ gap_when
+the story and plan give no intended rule or outcome for the journey
+@@ gap_item
+assumed rule
+@@ extra_rules
+
+@@ reply
+Reply with the file path and the number of scenarios. Then briefly note, where they apply, your assumptions, gaps or contradictions in the story or test plan, and areas a tester should check by judgement.

@@ -1,0 +1,51 @@
+@@ name
+functional-test-scenarios
+@@ description
+Writes functional test scenarios (high-level end-to-end journeys and business rules, each grouping the happy, negative, boundary, edge and error conditions that later become test cases) from a user story, ticket or acceptance criteria, plus a test plan if there is one. Use whenever someone asks for functional or test scenarios, test ideas, test conditions, or edge and negative cases for a feature or story, and for all scenarios unless the test plan excludes functional testing. Not for performance, security, accessibility, compatibility, usability or API scenarios, step-by-step test cases, or test code.
+@@ title
+Functional test scenarios
+@@ type
+functional
+@@ file
+functional
+@@ prefix
+FT
+@@ focus
+user journeys and business rules.
+@@ risk
+what is most likely to fail, and what would hurt users or the business most
+@@ practice
+ISTQB test analysis (test conditions grouped under a test basis) and scenario testing in ISO/IEC/IEEE 29119
+@@ domain
+consider its typical risks. Do not turn them into requirements the story doesn't have
+@@ only_this_type
+Do not write non-functional scenarios.
+@@ when_to_run
+If a test plan is given and it excludes functional testing, write nothing and say so in one line.
+@@ scope
+The user story sets the scope. It starts where the user enters the story's feature and ends at the story's outcome. For a sign-in story, it ends once the user is signed in and lands on the right page, or is refused. The test plan never widens this scope.
+@@ shape
+For functional testing, a scenario names an actor's goal or a business rule of the feature, such as "Account lockout at checkout sign-in". The main path, the alternative paths and the exception paths of one goal belong to one scenario. A rule that the story treats as its own (a lockout, a limit, a refusal) is its own scenario.
+@@ coverage
+Analyse the acceptance criteria, actors, flows within the feature, business rules, states and dependencies. Then make sure that:
+
+- Every acceptance criterion is covered by at least one scenario
+- Every business rule is covered by a scenario
+- Every complete path from entry to outcome is covered, including systems the feature hands off to or depends on
+- Every negative, boundary, edge, error and exception condition the story or recognised practice supports is covered by the scenario it belongs to
+
+Remove overlap and anything outside the story. Two scenarios overlap if they exercise the same journey and rule, so merge them and keep the conditions of both.
+@@ example_row
+| FT-0001 | US-101 / AC-1, AC-4 | Customer sign-in at checkout | Functional | High |
+@@ wording
+  - Good: "Customer sign-in at checkout"
+  - Too granular, so a test case: "Sign-in is rejected for an invalid password". Merge it into the scenario it belongs to
+  - Too broad: "Test the login feature"
+@@ priority
+  - High: blocks the story's outcome, lets through someone or something that should be refused, or loses data
+  - Medium: disrupts the user, but there is a workaround
+  - Low: cosmetic, or a rare input with little impact
+@@ extra_rules
+- Do not state behaviour the story and plan don't give
+@@ reply
+Reply with the file path and the number of scenarios. Then briefly note, where they apply, your assumptions, gaps or contradictions in the story or test plan, and areas a tester should check by judgement.
