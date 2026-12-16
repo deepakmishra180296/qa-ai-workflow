@@ -1,35 +1,5 @@
-# playwright-test-agents
-Testing framework using playwright test agents (Planner, generator and healer) in TS.
-
-## AI Workflow and Framework
-
-### What we have
-- User story
-- Application
-
-### Workflow by phase
-
-#### 1. Requirement review, test strategy, test planning, test infrastructure
-- **Test Agent – Planner:** Based on the user story, it creates the test plan.
-
-#### 2. Test design and analysis (what you need for testing), automation architecture
-- **Hook: Setup**
-  - Install dependencies (Playwright)
-  - Initialise the git repo
-  - Project scaffolding
-- **Skill 0:** Establish test designs, coding standards, principles and framework.
-- **Skill 1:** Feature file creation from the test plan (created by the Planner agent).
-- **Skill 2:** Page Object Model (POM) – Playwright MCP will do this.
-- **Hook / Skill:** Fixtures and utilities.
-
-#### 3. Test script generation
-- **Test Agent – Generator** creates the test scripts.
-
-#### 4. Debugging
-- **Test Agent – Healer** debugs and fixes failing tests.
-
-#### 5. Reporting
-- **Hook: Reports**
+# QA-AI-Workflow
+AI-assisted QA workflow built on Claude skills and agents. Generate a test plan from a PRD, write scenarios across seven test types, expand them into ISTQB-style test cases, with reviewer agents gating every output. Playwright test agents for automation.
 
 ---
 
@@ -68,22 +38,5 @@ The gate rules are in `CLAUDE.md`. The two reviewer agents are in `.claude/agent
 | `.claude/skills/` | The skills above |
 | `.claude/agents/` | `scenario-reviewer` and `test-case-reviewer`, the quality gates |
 | `CLAUDE.md` | The workflow and quality gate that every scenario skill follows |
-| `test-scenarios/<story-id>/` | Output: scenario files with test cases, plus `.inputs/` and `.drafts/` |
-| `docs/test-plans/` | Output of `qa-test-plan-generator` |
 
 `test-scenarios/` and `docs/` are written at run time and are git-ignored.
-
-### Building the scenario skills (local only)
-
-The seven `*-test-scenarios` skills share most of their rules, so they are generated from templates and are not edited by hand. The templates and scripts are kept locally and are git-ignored:
-
-- `source/shared.md`: rules every type follows (what a scenario is, input, output table, IDs, `(practice)` and `(gap)` tags, priority, sorting, reply)
-- `source/<type>.txt`: what one type does differently. Each value starts with a `@@ key` line and runs to the next `@@` line. Keys fill the `{{key}}` slots in `shared.md`; missing keys fall back to `source/defaults.txt`
-- `build.py`: builds each `SKILL.md` from `source/`
-- `package_plugins.py`: packages the skills into plugin folders and zips under `plugins/`
-
-To change a rule, edit `source/shared.md` (all types) or one `source/<type>.txt`, then run `python3 build.py`. `test-case-design` and `qa-test-plan-generator` are written by hand and are not built.
-
-### Uploading to Claude (stays private to you)
-
-On claude.ai, open **Plugins**. For each skill: **...** > **Upload new version** > drop in that skill's `SKILL.md` > **Upload**. This replaces only your own copy. Nothing is shared unless you choose **Share**, and earlier versions stay in the version history.
